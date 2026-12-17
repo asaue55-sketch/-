@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Физиология: подготовка к экзамену</title>
-<meta name="claude:search" content="Тренажёр для подготовки к экзаменам 2 курса лечебного дела по нормальной физиологии (660 вопросов) и гистологии (787 вопросов). Пробный экзамен из 50 случайных вопросов с баллами и процентом, переключатель предмета, тренировка по темам и работа над ошибками с объяснениями и схемами, методичка с поиском. Розовое оформление с котиком-талисманом.">
+<meta name="claude:search" content="Тренажёр для подготовки к экзаменам 2 курса лечебного дела по нормальной физиологии (660 вопросов) и гистологии (787 вопросов). Пробный экзамен из 50 случайных вопросов с баллами и процентом по каждому предмету отдельно, тренировка по темам и работа над ошибками с объяснениями и схемами, методичка с поиском. Розовое оформление с котиком-талисманом.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,7 @@ nav a{color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-r
 nav a.on{background:#fff;color:#b0185a}
 </style>
 <header><div class="wrap"><div class="cat"><svg viewBox="0 0 120 100" aria-hidden="true"><g stroke="#2b2730" stroke-width="3" stroke-linejoin="round"><path d="M18 46 Q16 22 24 10 Q30 8 52 26 Z" fill="#77747d"/><path d="M102 46 Q104 22 96 10 Q90 8 68 26 Z" fill="#77747d"/><path d="M10 60 C10 34 32 23 60 23 C88 23 110 34 110 60 C110 84 88 93 60 93 C32 93 10 84 10 60 Z" fill="#77747d"/></g><path d="M24 36 Q23 22 27 17 Q32 18 42 27 Z" fill="#59565f"/><path d="M96 36 Q97 22 93 17 Q88 18 78 27 Z" fill="#59565f"/><path d="M53 26 v7 M60 25 v8 M67 26 v7" stroke="#5f5c66" stroke-width="2.5" stroke-linecap="round"/><g class="bow"><path d="M63 20 L51 13 Q48 20 51 27 Z" fill="#e8314f" stroke="#2b2730" stroke-width="2" stroke-linejoin="round"/><path d="M63 20 L75 13 Q78 20 75 27 Z" fill="#e8314f" stroke="#2b2730" stroke-width="2" stroke-linejoin="round"/><circle cx="63" cy="20" r="3.6" fill="#c41f3c" stroke="#2b2730" stroke-width="2"/></g><g class="eyes"><circle cx="42" cy="61" r="11.5" fill="#d9ad4f" stroke="#17121a" stroke-width="2"/><circle cx="78" cy="61" r="11.5" fill="#d9ad4f" stroke="#17121a" stroke-width="2"/><circle cx="42" cy="61.5" r="8" fill="#17121a"/><circle cx="78" cy="61.5" r="8" fill="#17121a"/><circle cx="38.5" cy="57.5" r="4.2" fill="#fff"/><circle cx="74.5" cy="57.5" r="4.2" fill="#fff"/><circle cx="45.3" cy="65" r="1.8" fill="#fff"/><circle cx="81.3" cy="65" r="1.8" fill="#fff"/></g><ellipse cx="26" cy="74" rx="7" ry="4" fill="#e889a8"/><ellipse cx="94" cy="74" rx="7" ry="4" fill="#e889a8"/><path d="M57.5 71 h5 l-2.5 3.2 z" fill="#2b2730" stroke="#2b2730" stroke-width="1.2" stroke-linejoin="round"/></svg></div><h1>Подготовка к экзаменам<small>Лечебное дело, 2 курс · физиология и гистология</small></h1>
-<nav><a href="#exam" data-v="exam">Экзамен</a><a href="#book" data-v="book">Методичка</a></nav></div><div class="wrap"><div id="subs" class="subs"><button data-s="f">Физиология</button><button data-s="h">Гистология</button><button data-s="a">Всё вместе</button></div></div></header>
+<nav><a href="#exam" data-v="exam">Экзамен</a><a href="#book" data-v="book">Методичка</a></nav></div><div class="wrap"><div id="subs" class="subs"><button data-s="f">Физиология</button><button data-s="h">Гистология</button></div></div></header>
 <style>
 main{padding:22px 0 60px}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
@@ -388,7 +388,7 @@ const explHTML=x=>`<div class="ex"><b>Почему так:</b> ${esc(x.e||'')}${
 let marks=store.get('marks',{}),errs=store.get('errs',[]);
 if(Object.keys(marks).some(k=>/^\d+$/.test(k))){const m={};for(const k in marks)m[/^\d+$/.test(k)?'f'+k:k]=marks[k];marks=m;store.set('marks',marks)}
 if(errs.some(e=>typeof e==='number')){errs=errs.map(e=>typeof e==='number'?'f'+e:e);store.set('errs',errs)}
-let SUB=store.get('sub','f');
+let SUB=store.get('sub','f');if(SUB!=='f'&&SUB!=='h')SUB='f';
 const inSub=x=>SUB==='a'||x.sub===SUB;
 
 /* ---------- subject switch ---------- */
@@ -399,7 +399,7 @@ function drawSub(){
  $('facts').innerHTML=`<div><b>50</b><span>вопросов</span></div><div><b>100</b><span>баллов максимум</span></div><div><b>${pool.length}</b><span>в базе</span></div>`;
  $('heroTxt').textContent=`50 случайных вопросов: 40 тестов на запоминание и 10 ситуационных задач${SUB==='a'?' из обоих предметов':''}. За каждый правильный ответ 2 балла, максимум 100.`;
  const subs=SUB==='a'?['f','h']:[SUB];
- $('topicSel').innerHTML=subs.map(s=>`<optgroup label="${SUBN[s]}">`+TOP[s].map((t,i)=>`<option value="${s}:${i}">${t}</option>`).join('')+'</optgroup>').join('');
+ $('topicSel').innerHTML=`<option value="${SUB}:all">Все темы вперемешку</option>`+TOP[SUB].map((t,i)=>`<option value="${SUB}:${i}">${t}</option>`).join('');
  bt=null;drawChips();renderStart();if(!$('v-book').hidden)renderBook(true);
 }
 $('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;SUB=b.dataset.s;store.set('sub',SUB);drawSub()};
@@ -424,7 +424,7 @@ function start(mode){
  let ids,label;const pool=D.filter(inSub);
  if(mode==='exam'){ids=[...shuffle(pool.filter(x=>!isSit(x)).map(x=>x.id)).slice(0,40),...shuffle(pool.filter(isSit).map(x=>x.id)).slice(0,10)];label='Экзамен · '+SUBN[SUB]}
  else if(mode==='err'){ids=shuffle(errs.filter(id=>BY[id]&&inSub(BY[id]))).slice(0,50);label='Ошибки'}
- else{const[s,t]=$('topicSel').value.split(':');ids=shuffle(D.filter(x=>x.sub===s&&x.t===+t).map(x=>x.id)).slice(0,20);label=TOP[s][+t]}
+ else{const[s,t]=$('topicSel').value.split(':');ids=shuffle(D.filter(x=>x.sub===s&&(t==='all'||x.t===+t)).map(x=>x.id)).slice(0,20);label=t==='all'?SUBN[s]+' · все темы':TOP[s][+t]}
  Q={mode,learn:mode!=='exam',label,items:ids.map(makeQ),end:null};
  cur=0;$('start').hidden=true;$('result').hidden=true;$('quiz').hidden=false;
  clearInterval(timer);$('tmr').textContent='';
